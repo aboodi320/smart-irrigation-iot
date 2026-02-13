@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Irrigation Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="card">
+    <h1>Smart Irrigation</h1>
+  <p id="modeTag" class="hint">Mode: MOCK</p>
+    <div class="row">
+      <label>ESP8266 IP</label>
+      <input id="ip" placeholder="e.g. 192.168.1.50" />
+      <button id="saveIp">Save</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="label">Soil Moisture</div>
+        <div class="value"><span id="moisture">--</span>%</div>
+      </div>
+      <div class="stat">
+        <div class="label">Pump</div>
+        <div class="value" id="pump">--</div>
+      </div>
+      <div class="stat">
+        <div class="label">Auto Mode</div>
+        <div class="value" id="auto">--</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Threshold (%)</label>
+      <input id="threshold" type="number" min="1" max="99" value="40"/>
+      <button id="setThreshold">Set</button>
+    </div>
+
+    <div class="controls">
+      <button id="autoOn">Auto ON</button>
+      <button id="autoOff">Auto OFF</button>
+      <button id="waterNow">Manual Water (5s)</button>
+      <button id="mockToggle">Use Mock Data</button>
+      <button id="testConn">Test Connection</button>
+    </div>
+
+    <p class="hint">
+      For now, we’ll run with mock data. Later you’ll enter the ESP IP and it will work.
+    </p>
+
+    <div id="log"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
